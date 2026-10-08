@@ -91,6 +91,7 @@
     const btn = document.getElementById('btn');
     btn.disabled = true; btn.textContent = 'Slanje…';
     const data = Object.fromEntries(new FormData(f).entries());
+    data.src = new URLSearchParams(location.search).get('src') || 'direct';
     try {
       const res = await fetch('https://n8n.amrusi-bot.com/webhook/anketa-odgovor', {
         method: 'POST',
